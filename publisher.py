@@ -141,6 +141,8 @@ def read_schedule(value: str) -> datetime | None:
     value = (value or "").strip()
     if not value:
         return None
+    if "T" not in value.upper() and " " not in value:
+        raise PublishError("scheduled_at must include both a date and time, such as 2026-11-08 18:00")
     try:
         parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
     except ValueError:

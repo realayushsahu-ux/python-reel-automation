@@ -15,6 +15,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 LOCK = ROOT / "media" / "worker.lock"
+LOG_MAX_BYTES = 5 * 1024 * 1024
+LOG_BACKUPS = 3
 
 
 def log_path() -> Path:
@@ -36,6 +38,20 @@ def already_running() -> bool:
     return str(pid) in result.stdout
 
 
+def write_log(log: Path, message: str) -> None:
+    """Append a worker message and keep only three 5 MB log backups."""
+    if log.exists() and log.stat().st_size >= LOG_MAX_BYTES:
+        oldest = log.with_name(f"{log.name}.{LOG_BACKUPS}")
+        oldest.unlink(missing_ok=True)
+        for index in range(LOG_BACKUPS - 1, 0, -1):
+            source = log.with_name(f"{log.name}.{index}")
+            if source.exists():
+                source.replace(log.with_name(f"{log.name}.{index + 1}"))
+        log.replace(log.with_name(f"{log.name}.1"))
+    with log.open("a", encoding="utf-8") as out:
+        out.write(message)
+
+
 def main() -> None:
     if already_running():
         return
@@ -43,18 +59,15 @@ def main() -> None:
     LOCK.write_text(str(os.getpid()))
     log = log_path()
     while True:
-        with log.open("a", encoding="utf-8") as out:
-            out.write(f"\n=== worker started {datetime.now():%Y-%m-%d %H:%M:%S} ===\n")
+        write_log(log, f"\n=== worker started {datetime.now():%Y-%m-%d %H:%M:%S} ===\n")
         process = subprocess.Popen([sys.executable, "-u", str(ROOT / "pipeline.py"), "run"], cwd=str(ROOT),
                                    stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
                                    encoding="utf-8", errors="replace")
         for line in process.stdout:
             print(line, end="", flush=True)
-            with log.open("a", encoding="utf-8") as out:
-                out.write(f"{datetime.now():%m-%d %H:%M:%S} {line}")
+            write_log(log, f"{datetime.now():%m-%d %H:%M:%S} {line}")
         code = process.wait()
-        with log.open("a", encoding="utf-8") as out:
-            out.write(f"=== worker stopped (code {code}); restarting in 30 s ===\n")
+        write_log(log, f"=== worker stopped (code {code}); restarting in 30 s ===\n")
         time.sleep(30)
 
 
