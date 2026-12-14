@@ -1,0 +1,900 @@
+{
+ "version": "1.1.0",
+ "note": "Hooks are shown big in the first 2-3 seconds and spoken by the channel voice; captions go under the Reel. Python matches a Reel's spoken words against the keywords. One call-to-action per caption.",
+ "hashtags": [
+  "#lifehacks",
+  "#hacks",
+  "#tipsandtricks",
+  "#reels"
+ ],
+ "captions": [
+  {
+   "id": "C001",
+   "topic": "kitchen",
+   "keywords": [
+    "onion",
+    "garlic",
+    "cut",
+    "cutting",
+    "chop",
+    "knife",
+    "tears",
+    "peel"
+   ],
+   "hook": "STOP CRYING OVER ONIONS",
+   "caption": "Your eyes will thank you for this one 🧅 Which hack are you trying first?"
+  },
+  {
+   "id": "C002",
+   "topic": "kitchen",
+   "keywords": [
+    "freeze",
+    "freezer",
+    "frozen",
+    "ice",
+    "fridge",
+    "refrigerator"
+   ],
+   "hook": "YOUR FREEZER CAN DO THIS?",
+   "caption": "The freezer is the most underrated tool in your kitchen ❄️ Save this for later."
+  },
+  {
+   "id": "C003",
+   "topic": "kitchen",
+   "keywords": [
+    "egg",
+    "eggs",
+    "boil",
+    "boiled",
+    "shell",
+    "yolk"
+   ],
+   "hook": "YOU'VE BEEN DOING EGGS WRONG",
+   "caption": "Once you try this you'll never go back 🥚 Tag someone who needs to see it."
+  },
+  {
+   "id": "C004",
+   "topic": "kitchen",
+   "keywords": [
+    "pan",
+    "pot",
+    "burnt",
+    "burned",
+    "stove",
+    "oven",
+    "grease",
+    "greasy"
+   ],
+   "hook": "BURNT PAN? DON'T THROW IT",
+   "caption": "Zero scrubbing, zero stress 🍳 Save this before you need it."
+  },
+  {
+   "id": "C005",
+   "topic": "kitchen",
+   "keywords": [
+    "lemon",
+    "lime",
+    "juice",
+    "citrus",
+    "orange"
+   ],
+   "hook": "ONE LEMON, FIVE JOBS",
+   "caption": "Lemons are basically a cleaning kit 🍋 Which one surprised you most?"
+  },
+  {
+   "id": "C006",
+   "topic": "kitchen",
+   "keywords": [
+    "cook",
+    "cooking",
+    "rice",
+    "pasta",
+    "water",
+    "boiling",
+    "salt"
+   ],
+   "hook": "CHEFS DON'T TELL YOU THIS",
+   "caption": "Small trick, big difference in the kitchen 👨‍🍳 Save it for your next meal."
+  },
+  {
+   "id": "C007",
+   "topic": "food",
+   "keywords": [
+    "bread",
+    "stale",
+    "fresh",
+    "banana",
+    "fruit",
+    "vegetable",
+    "avocado",
+    "ripe",
+    "spoil",
+    "rotten",
+    "herbs",
+    "jar",
+    "parsley",
+    "basil"
+   ],
+   "hook": "MAKE FOOD LAST 2X LONGER",
+   "caption": "Stop throwing money in the bin 🍌 Save this and thank yourself later."
+  },
+  {
+   "id": "C008",
+   "topic": "food",
+   "keywords": [
+    "cookie",
+    "fortune",
+    "chocolate",
+    "sugar",
+    "candy",
+    "cake",
+    "snack"
+   ],
+   "hook": "SWEET HACKS YOU NEED",
+   "caption": "Sweet tricks that actually work 🍪 Send this to your snack buddy."
+  },
+  {
+   "id": "C009",
+   "topic": "food",
+   "keywords": [
+    "coffee",
+    "espresso",
+    "mug",
+    "latte",
+    "caffeine"
+   ],
+   "hook": "YOUR MORNING COFFEE, UPGRADED",
+   "caption": "Tiny change, better mornings ☕ Who needs this?"
+  },
+  {
+   "id": "C010",
+   "topic": "cleaning",
+   "keywords": [
+    "stain",
+    "stains",
+    "wine",
+    "spill",
+    "ketchup",
+    "sauce",
+    "mark",
+    "marks"
+   ],
+   "hook": "STAINS HATE THIS TRICK",
+   "caption": "Spills happen, now they don't stay 🍷 Save this for the next emergency."
+  },
+  {
+   "id": "C011",
+   "topic": "cleaning",
+   "keywords": [
+    "wall",
+    "walls",
+    "scuff",
+    "floor",
+    "floors",
+    "tile",
+    "grout",
+    "crayon"
+   ],
+   "hook": "SCUFF MARKS GONE IN SECONDS",
+   "caption": "Your walls and floors will look brand new ✨ Which room is getting this first?"
+  },
+  {
+   "id": "C012",
+   "topic": "cleaning",
+   "keywords": [
+    "vinegar",
+    "baking",
+    "soda",
+    "clean",
+    "cleaning",
+    "dirty",
+    "dust",
+    "wipe"
+   ],
+   "hook": "CLEAN SMARTER, NOT HARDER",
+   "caption": "Cheap things from your kitchen that clean better than sprays 🧽 Save this."
+  },
+  {
+   "id": "C013",
+   "topic": "cleaning",
+   "keywords": [
+    "glass",
+    "mirror",
+    "window",
+    "windows",
+    "streak",
+    "streaks"
+   ],
+   "hook": "NO MORE STREAKY MIRRORS",
+   "caption": "Crystal clear in one wipe 🪞 Tag the clean freak in your life."
+  },
+  {
+   "id": "C014",
+   "topic": "cleaning",
+   "keywords": [
+    "microwave",
+    "oven",
+    "fridge",
+    "smell",
+    "odor",
+    "odour"
+   ],
+   "hook": "THAT SMELL? FIXED",
+   "caption": "Bad smells don't stand a chance 👃 Save this one."
+  },
+  {
+   "id": "C015",
+   "topic": "bathroom",
+   "keywords": [
+    "toilet",
+    "bathroom",
+    "shower",
+    "sink",
+    "drain",
+    "clog",
+    "clogged",
+    "plunger",
+    "tub"
+   ],
+   "hook": "PLUMBERS HATE THIS HACK",
+   "caption": "Save yourself a call to the plumber 🚿 Send this to someone who needs it."
+  },
+  {
+   "id": "C016",
+   "topic": "bathroom",
+   "keywords": [
+    "toothbrush",
+    "toothpaste",
+    "teeth",
+    "tooth",
+    "brush",
+    "mouth"
+   ],
+   "hook": "TOOTHPASTE CAN DO WHAT?",
+   "caption": "Your bathroom is full of secret tools 🪥 Which one did you know?"
+  },
+  {
+   "id": "C017",
+   "topic": "laundry",
+   "keywords": [
+    "laundry",
+    "wash",
+    "washing",
+    "clothes",
+    "shirt",
+    "socks",
+    "towel",
+    "fabric",
+    "iron",
+    "wrinkle",
+    "wrinkles"
+   ],
+   "hook": "YOUR LAUNDRY, BUT BETTER",
+   "caption": "Softer, cleaner, less effort 👕 Save it for laundry day."
+  },
+  {
+   "id": "C018",
+   "topic": "laundry",
+   "keywords": [
+    "shoe",
+    "shoes",
+    "sneaker",
+    "sneakers",
+    "boots",
+    "white"
+   ],
+   "hook": "MAKE OLD SHOES LOOK NEW",
+   "caption": "Don't buy new ones yet 👟 Tag the sneakerhead you know."
+  },
+  {
+   "id": "C019",
+   "topic": "home",
+   "keywords": [
+    "flower",
+    "flowers",
+    "vase",
+    "plant",
+    "plants",
+    "garden",
+    "soil",
+    "water",
+    "grow"
+   ],
+   "hook": "KEEP FLOWERS ALIVE LONGER",
+   "caption": "Your plants will look happier by tomorrow 🌷 Save this for your next bouquet."
+  },
+  {
+   "id": "C020",
+   "topic": "home",
+   "keywords": [
+    "electricity",
+    "bill",
+    "energy",
+    "unplug",
+    "appliance",
+    "appliances",
+    "standby"
+   ],
+   "hook": "CUT YOUR ELECTRIC BILL",
+   "caption": "Small switches, real savings 💡 Share this with whoever pays the bills."
+  },
+  {
+   "id": "C021",
+   "topic": "home",
+   "keywords": [
+    "door",
+    "lock",
+    "key",
+    "keys",
+    "drawer",
+    "furniture",
+    "chair",
+    "table",
+    "wood",
+    "scratch",
+    "scratches"
+   ],
+   "hook": "FIX IT IN 10 SECONDS",
+   "caption": "No tools, no handyman needed 🔧 Save this for later."
+  },
+  {
+   "id": "C022",
+   "topic": "home",
+   "keywords": [
+    "candle",
+    "wax",
+    "fire",
+    "match",
+    "lighter"
+   ],
+   "hook": "CANDLE HACKS NOBODY TALKS ABOUT",
+   "caption": "Get more out of every candle 🕯️ Which hack is your favourite?"
+  },
+  {
+   "id": "C023",
+   "topic": "home",
+   "keywords": [
+    "organize",
+    "organise",
+    "storage",
+    "space",
+    "closet",
+    "box",
+    "messy",
+    "tidy"
+   ],
+   "hook": "DOUBLE YOUR STORAGE SPACE",
+   "caption": "Same room, way more space 📦 Save this for your next clean-out."
+  },
+  {
+   "id": "C024",
+   "topic": "pests",
+   "keywords": [
+    "bug",
+    "bugs",
+    "ant",
+    "ants",
+    "mosquito",
+    "mosquitoes",
+    "fly",
+    "flies",
+    "spider",
+    "insect",
+    "pest",
+    "mice",
+    "mouse",
+    "cockroach"
+   ],
+   "hook": "BUGS WILL AVOID YOUR HOUSE",
+   "caption": "No sprays, no chemicals 🐜 Send this to someone fighting ants right now."
+  },
+  {
+   "id": "C025",
+   "topic": "health",
+   "keywords": [
+    "skin",
+    "pimple",
+    "acne",
+    "face",
+    "sunburn",
+    "bite",
+    "itch",
+    "itchy",
+    "splinter",
+    "scar",
+    "picking",
+    "patch",
+    "hydrocolloid",
+    "gunk",
+    "redness",
+    "aloe"
+   ],
+   "hook": "YOUR SKIN WILL THANK YOU",
+   "caption": "Simple fixes from things you already own ✨ Save this one."
+  },
+  {
+   "id": "C026",
+   "topic": "health",
+   "keywords": [
+    "sleep",
+    "headache",
+    "tired",
+    "stress",
+    "cold",
+    "cough",
+    "throat",
+    "sick",
+    "pain"
+   ],
+   "hook": "FEEL BETTER IN MINUTES",
+   "caption": "Little tricks for rough days 🛌 Share with someone who needs it."
+  },
+  {
+   "id": "C027",
+   "topic": "beauty",
+   "keywords": [
+    "hair",
+    "nail",
+    "nails",
+    "makeup",
+    "lipstick",
+    "lips",
+    "eyes",
+    "eyebrow"
+   ],
+   "hook": "BEAUTY HACKS THAT WORK",
+   "caption": "Save money on your beauty routine 💅 Tag your bestie."
+  },
+  {
+   "id": "C028",
+   "topic": "tech",
+   "keywords": [
+    "phone",
+    "charger",
+    "cable",
+    "battery",
+    "screen",
+    "laptop",
+    "computer",
+    "headphones",
+    "earbuds"
+   ],
+   "hook": "YOUR PHONE CAN DO THIS",
+   "caption": "Tech tricks you'll use every day 📱 Save it before you forget."
+  },
+  {
+   "id": "C029",
+   "topic": "shopping",
+   "keywords": [
+    "cart",
+    "shopping",
+    "store",
+    "supermarket",
+    "grocery",
+    "buy",
+    "money",
+    "cheap",
+    "save",
+    "price"
+   ],
+   "hook": "STORES DON'T WANT YOU TO KNOW",
+   "caption": "Shop smarter and keep more money 🛒 Send this to your shopping partner."
+  },
+  {
+   "id": "C030",
+   "topic": "travel",
+   "keywords": [
+    "travel",
+    "trip",
+    "suitcase",
+    "bag",
+    "pack",
+    "packing",
+    "car",
+    "hotel",
+    "plane"
+   ],
+   "hook": "PACK LIKE A PRO",
+   "caption": "Travel lighter and stress less ✈️ Save this for your next trip."
+  },
+  {
+   "id": "C031",
+   "topic": "car",
+   "keywords": [
+    "car",
+    "drive",
+    "driving",
+    "seat",
+    "windshield",
+    "tyre",
+    "tire"
+   ],
+   "hook": "EVERY DRIVER NEEDS THIS",
+   "caption": "Car hacks that save time and money 🚗 Tag a driver."
+  },
+  {
+   "id": "C032",
+   "topic": "kids",
+   "keywords": [
+    "kid",
+    "kids",
+    "child",
+    "baby",
+    "toy",
+    "toys",
+    "school",
+    "parent",
+    "mom",
+    "dad"
+   ],
+   "hook": "PARENTS NEED THIS HACK",
+   "caption": "Making parent life a little easier 👶 Send this to a tired parent."
+  },
+  {
+   "id": "C033",
+   "topic": "pets",
+   "keywords": [
+    "dog",
+    "dogs",
+    "cat",
+    "cats",
+    "pet",
+    "pets",
+    "fur",
+    "hair",
+    "paw",
+    "paws",
+    "puppy",
+    "teething",
+    "chewing"
+   ],
+   "hook": "PET OWNERS, WATCH THIS",
+   "caption": "Your furry friend approves 🐶 Tag a pet parent."
+  },
+  {
+   "id": "C034",
+   "topic": "office",
+   "keywords": [
+    "paper",
+    "pen",
+    "tape",
+    "glue",
+    "office",
+    "desk",
+    "sticky",
+    "label"
+   ],
+   "hook": "OFFICE HACKS YOU'LL STEAL",
+   "caption": "Work smarter with stuff on your desk 📎 Save this."
+  },
+  {
+   "id": "C035",
+   "topic": "general",
+   "keywords": [
+    "rubber",
+    "band",
+    "foil",
+    "aluminium",
+    "aluminum",
+    "bottle",
+    "staple",
+    "remover",
+    "bucket"
+   ],
+   "hook": "EVERYDAY THINGS, GENIUS USES",
+   "caption": "You already own everything in this video 🤯 Which one blew your mind?"
+  },
+  {
+   "id": "C036",
+   "topic": "general",
+   "keywords": [
+    "trick",
+    "hack",
+    "secret",
+    "genius",
+    "simple",
+    "easy"
+   ],
+   "hook": "WHY DIDN'T I KNOW THIS?",
+   "caption": "Simple hacks that make life easier 💡 Save this for later."
+  },
+  {
+   "id": "C037",
+   "topic": "general",
+   "keywords": [
+    "mistake",
+    "wrong",
+    "never",
+    "stop",
+    "always"
+   ],
+   "hook": "YOU'RE DOING THIS WRONG",
+   "caption": "Most people get this wrong, now you won't ✅ Share it with a friend."
+  },
+  {
+   "id": "C038",
+   "topic": "general",
+   "keywords": [
+    "minute",
+    "seconds",
+    "fast",
+    "quick",
+    "time"
+   ],
+   "hook": "SAVE HOURS EVERY WEEK",
+   "caption": "Quick hacks for busy people ⏱️ Save this one."
+  },
+  {
+   "id": "C039",
+   "topic": "general",
+   "keywords": [
+    "old",
+    "grandma",
+    "grandmother",
+    "trick",
+    "remedy",
+    "natural"
+   ],
+   "hook": "GRANDMA'S SECRET TRICKS",
+   "caption": "Old-school hacks that still win 👵 Who taught you a hack like this?"
+  },
+  {
+   "id": "C040",
+   "topic": "general",
+   "keywords": [
+    "pick",
+    "picked",
+    "chose",
+    "choose",
+    "best",
+    "favorite",
+    "favourite"
+   ],
+   "hook": "WHICH HACK IS YOUR FAVOURITE?",
+   "caption": "So many good ones in a single video 😄 Comment your favourite number."
+  },
+  {
+   "id": "C041",
+   "topic": "general",
+   "keywords": [
+    "friend",
+    "friends",
+    "luck",
+    "lucky",
+    "happy"
+   ],
+   "hook": "THESE HACKS FEEL ILLEGAL",
+   "caption": "Too useful to keep to yourself 🔥 Send this to a friend."
+  },
+  {
+   "id": "C042",
+   "topic": "general",
+   "keywords": [
+    "support",
+    "everyone",
+    "use",
+    "uses",
+    "used",
+    "useful",
+    "every"
+   ],
+   "hook": "STUFF YOU USE EVERY DAY",
+   "caption": "Your household items have hidden talents 🏠 Save this for later."
+  },
+  {
+   "id": "C043",
+   "topic": "general",
+   "keywords": [
+    "explode",
+    "boom",
+    "crazy",
+    "wow",
+    "amazing",
+    "insane"
+   ],
+   "hook": "THIS ONE SHOCKED ME",
+   "caption": "Didn't expect that ending 😳 Which hack is the best?"
+  },
+  {
+   "id": "C044",
+   "topic": "general",
+   "keywords": [
+    "water",
+    "drop",
+    "soak",
+    "bowl",
+    "spray"
+   ],
+   "hook": "JUST ADD WATER",
+   "caption": "The easiest hacks start with water 💧 Save this."
+  },
+  {
+   "id": "C045",
+   "topic": "general",
+   "keywords": [
+    "natural",
+    "smell",
+    "smells",
+    "fresh",
+    "scent",
+    "amazing"
+   ],
+   "hook": "MAKE YOUR HOME SMELL AMAZING",
+   "caption": "Fresh home, no fancy products 🌿 Save this for later."
+  },
+  {
+   "id": "C046",
+   "topic": "health",
+   "keywords": [
+    "gut",
+    "probiotics",
+    "yogurt",
+    "stomach",
+    "digestion",
+    "bloating",
+    "liver",
+    "toxins",
+    "turmeric",
+    "detox"
+   ],
+   "hook": "YOUR GUT WILL LOVE THIS",
+   "caption": "Small daily habits your body will thank you for 🌿 Save this for tomorrow morning."
+  },
+  {
+   "id": "C047",
+   "topic": "health",
+   "keywords": [
+    "muscle",
+    "muscles",
+    "workout",
+    "protein",
+    "lungs",
+    "breathe",
+    "breathing",
+    "heart",
+    "brain",
+    "body",
+    "fibers"
+   ],
+   "hook": "YOUR BODY IS TRYING TO TELL YOU",
+   "caption": "Listen to your body, it knows things 💪 Share this with your gym buddy."
+  },
+  {
+   "id": "C048",
+   "topic": "health",
+   "keywords": [
+    "teeth",
+    "tooth",
+    "gum",
+    "saliva",
+    "acid",
+    "cavity",
+    "enamel",
+    "dentist",
+    "mouth",
+    "breath"
+   ],
+   "hook": "DENTISTS WANT YOU TO KNOW THIS",
+   "caption": "Your smile will thank you 😁 Send this to someone who skips flossing."
+  },
+  {
+   "id": "C049",
+   "topic": "tech",
+   "keywords": [
+    "laptop",
+    "vents",
+    "vent",
+    "chips",
+    "overheating",
+    "fan",
+    "cord",
+    "cords",
+    "plug",
+    "plugging",
+    "cable",
+    "charger"
+   ],
+   "hook": "STOP KILLING YOUR GADGETS",
+   "caption": "Make your devices last years longer 🔌 Save this before you forget."
+  },
+  {
+   "id": "C050",
+   "topic": "kitchen",
+   "keywords": [
+    "dishwasher",
+    "dishes",
+    "warp",
+    "warps",
+    "cracks",
+    "wooden",
+    "board",
+    "plastic",
+    "container",
+    "containers"
+   ],
+   "hook": "STOP RUINING YOUR KITCHENWARE",
+   "caption": "Your kitchen stuff could last so much longer 🍽️ Which one were you doing wrong?"
+  },
+  {
+   "id": "C051",
+   "topic": "emergency",
+   "keywords": [
+    "outage",
+    "candles",
+    "crayon",
+    "flashlight",
+    "emergency",
+    "dark",
+    "goggles",
+    "fogging"
+   ],
+   "hook": "POWER CUT? DO THIS",
+   "caption": "Weird hacks that save you in an emergency 🕯️ Save this, you'll need it someday."
+  },
+  {
+   "id": "C052",
+   "topic": "hygiene",
+   "keywords": [
+    "towel",
+    "towels",
+    "wet",
+    "germs",
+    "bacteria",
+    "tester",
+    "sore",
+    "pantyliners",
+    "liner",
+    "hygiene",
+    "pillow",
+    "mattress"
+   ],
+   "hook": "GERMS ARE HIDING HERE",
+   "caption": "You'll never look at these the same way 😬 Send this to someone who needs to know."
+  },
+  {
+   "id": "C053",
+   "topic": "drinks",
+   "keywords": [
+    "cold",
+    "drink",
+    "chill",
+    "paper",
+    "soda",
+    "beer",
+    "can",
+    "ice"
+   ],
+   "hook": "ICE COLD DRINK IN 5 MINUTES",
+   "caption": "No ice? No problem 🧊 Save this for summer."
+  },
+  {
+   "id": "C054",
+   "topic": "health",
+   "keywords": [
+    "tea",
+    "drink",
+    "empty",
+    "morning",
+    "water",
+    "hydrate",
+    "hydration",
+    "vitamin"
+   ],
+   "hook": "DRINK THIS EVERY MORNING",
+   "caption": "Simple morning habits that change your day ☀️ Save this and try it tomorrow."
+  },
+  {
+   "id": "C055",
+   "topic": "general",
+   "keywords": [
+    "objects",
+    "everyday",
+    "secrets",
+    "home",
+    "already"
+   ],
+   "hook": "THINGS IN YOUR HOME HAVE SECRETS",
+   "caption": "Your house is full of hidden hacks 🏠 Which one surprised you?"
+  }
+ ]
+}

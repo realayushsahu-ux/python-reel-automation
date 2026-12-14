@@ -29,8 +29,8 @@ POLL_SECONDS = 5
 POLL_ATTEMPTS = 72  # up to 6 minutes for Meta to process a long Reel
 # A Reel that hits an internet drop or a Meta hiccup is tried again this many
 # minutes later, up to PUBLISH_MAX_TRIES times, before it goes to the failed tab.
-RETRY_MINUTES = 10
-PUBLISH_MAX_TRIES = 6
+RETRY_MINUTES = 15
+PUBLISH_MAX_TRIES = 12
 # A row left in PUBLISHING (PC turned off mid-upload) is checked after this long.
 STUCK_MINUTES = 20
 VALID_USERNAME = re.compile(r"^[A-Za-z0-9._]{1,30}$")
@@ -48,14 +48,51 @@ def graph_version() -> str:
     return setting("META_GRAPH_VERSION") or "v26.0"
 
 
+TOKEN_RENEW_DAYS = 20  # renew the 60-day Meta token once fewer days than this are left
+
+
+def renew_access_token(token_path: Path, token: str) -> str:
+    """Swap the saved Meta token for a fresh 60-day one. Returns the old token if Meta says no."""
+    app_id, app_secret = setting("META_APP_ID"), setting("META_APP_SECRET")
+    if not (app_id and app_secret):
+        return token
+    try:
+        response = requests.get(
+            f"https://graph.facebook.com/{graph_version()}/oauth/access_token",
+            params={"grant_type": "fb_exchange_token", "client_id": app_id, "client_secret": app_secret,
+                    "fb_exchange_token": token, "set_token_expires_in_60_days": "true"},
+            timeout=30,
+        )
+        data = response.json()
+    except (requests.RequestException, ValueError):
+        print("Meta token renewal: no answer from Meta, will try again next run")
+        return token
+    fresh = data.get("access_token")
+    if not fresh:
+        message = data.get("error", {}).get("message", "request rejected")
+        print(f"Meta token renewal refused: {message}")
+        return token
+    data.setdefault("expires_in", 60 * 86400)
+    partial = token_path.with_suffix(".renewing")
+    partial.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+    partial.replace(token_path)  # the file's date now marks when the 60 days started
+    print("Meta token renewed for another 60 days")
+    return str(fresh)
+
+
 def load_access_token() -> str:
     token_path = ROOT / "meta-token.json"
     try:
-        token = json.loads(token_path.read_text(encoding="utf-8")).get("access_token", "")
-    except (OSError, json.JSONDecodeError) as exc:
+        saved = json.loads(token_path.read_text(encoding="utf-8"))
+        token = saved.get("access_token", "")
+        expires_in = float(saved.get("expires_in") or 0)
+        saved_at = token_path.stat().st_mtime
+    except (OSError, json.JSONDecodeError, TypeError, ValueError) as exc:
         raise PublishError("Could not read the saved Meta access token") from exc
     if not token:
         raise PublishError("No Meta access token is saved; reconnect the Instagram account")
+    if expires_in and saved_at + expires_in - time.time() < TOKEN_RENEW_DAYS * 86400:
+        token = renew_access_token(token_path, token)
     return str(token)
 
 
@@ -116,6 +153,7 @@ def read_schedule(value: str) -> datetime | None:
         else:
             raise PublishError("scheduled_at must be a date/time such as 2026-11-08 18:00")
     if parsed.tzinfo is None:
+        # Sheet entries without an explicit offset are treated as India local time.
         parsed = parsed.replace(tzinfo=INDIA)
     return parsed.astimezone(INDIA)
 
@@ -407,6 +445,12 @@ def publish_due_rows(tabs=None) -> int:
                 # The kept source clip was only needed for re-edits before posting.
                 for kept in (ROOT / "media" / "sources").glob(f"{values.get('job_id', '').strip() or '-'}.*"):
                     kept.unlink(missing_ok=True)
+                # Library Reels are rendered again from the pack if ever needed, so the
+                # posted copy is deleted to keep the disk from filling up.
+                if values.get("content_type", "").strip().upper() == "BRANDED":
+                    posted_file = Path(values.get("video_file", "").strip())
+                    if posted_file.is_absolute() and posted_file.suffix.lower() == ".mp4":
+                        posted_file.unlink(missing_ok=True)
             except Exception as exc:
                 tries = int(values.get("attempts", "0") or 0) + 1
                 temporary = isinstance(exc, (TemporaryPublishError, requests.RequestException,

@@ -46,6 +46,7 @@ def connect_sheet():
     worksheet = client.open_by_key(sheet_id).worksheet(worksheet_name)
     existing = worksheet.row_values(1)
     if not existing:
+        # Keep the queue schema in one place so newly created sheets match existing ones.
         worksheet.append_row(HEADERS)
     else:
         for header in HEADERS:

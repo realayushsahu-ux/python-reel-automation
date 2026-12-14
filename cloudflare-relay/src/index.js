@@ -1,3 +1,4 @@
+
 const encoder = new TextEncoder();
 
 function json(data, status = 200) {

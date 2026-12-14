@@ -42,7 +42,8 @@ COMMON_HEADERS = [
 ]
 # Only these kinds of Reels may be published; a raw re-upload of someone else's
 # clip is what got the account removed from recommendations.
-PUBLISHABLE_TYPES = {"COMMENTARY", "ORIGINAL"}
+# BRANDED = licensed library Reels edited by brandmaker.py (see library.py)
+PUBLISHABLE_TYPES = {"COMMENTARY", "ORIGINAL", "BRANDED"}
 TAB_HEADERS = {
     REEL_LINK_TAB: ["job_id", "source_url", "source_message_id", "status", "stage", "attempts", "error", "created_at", "updated_at", "creator"],
     VIDEO_TAB: ["job_id", "source_url", "source_message_id", "video_file", "status", "stage", "attempts", "error", "created_at", "updated_at", "creator"],
@@ -175,6 +176,7 @@ def fetch_relay_events() -> list[dict[str, Any]]:
         cursor = str(payload.get("cursor") or "")
         if not cursor:
             break
+    # Save the poll time after paging so an interrupted fetch can be retried next pass.
     marker.write_text(str(time.time()), encoding="utf-8")
     return events
 
@@ -1306,6 +1308,12 @@ def run_once(tabs: dict[str, Any] | None = None, *, publish: bool = True) -> Non
         produce_original_reels(tabs)
     except Exception as exc:
         print(f"Original Reel pass failed ({type(exc).__name__})")
+    try:
+        import library
+
+        library.library_pass()
+    except Exception as exc:
+        print(f"Library pass failed ({type(exc).__name__}: {str(exc)[:120]})")
     if not publish:
         return
     try:
